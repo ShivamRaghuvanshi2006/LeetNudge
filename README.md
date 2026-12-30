@@ -1,66 +1,66 @@
 # LeetNudge
 
-LeetNudge is a React/Vite project for organising coding practice and presenting DSA learning progress through dashboards, revision tools, gamified activities, and a browser-extension interface.
+A local-first DSA practice dashboard built with React, Vite, and Tailwind CSS, plus a Manifest V3 browser extension that tracks accepted LeetCode submissions in local browser storage.
 
-The repository includes a web application and a Chrome-compatible extension source. It also contains local demo data and interactive UI components.
+**Live site:** https://shivamraghuvanshi2006.github.io/LeetNudge/
 
-## Implemented areas
+## What works
 
-- DSA problem organisation and roadmap views
-- Dashboard, revision, reward, settings, and arena interfaces
-- Pomodoro-style study components
-- Browser-extension popup and content scripts
-- Local sample users and game progression stores
-- Vite build and static GitHub Pages deployment
+- **Landing and dashboard UI:** topic/roadmap views, problem sheets, focus/Pomodoro components, progress and XP stores, settings, and 3D/particle visuals.
+- **Local accounts:** a display-name profile stored in `localStorage`; there is no backend.
+- **Demo admin view:** a clearly labelled, local-only demo panel populated with sample data. It has no authentication and no server connection.
+- **Practice tracker extension (`extension/`):** on `leetcode.com`, detects an "Accepted" submission result, stores the problem once per browser (repeat accepts update the attempt count and timestamp), and provides a focus timer with a real typing-speed counter. Export the tracked list as CSV from the dashboard.
+- **GitHub Pages deployment:** builds the Vite app and publishes `dist/`.
+
+## Honest limitations
+
+- The web app's users, leaderboards, arena opponents, and progress displays are **local demo/sample data**. They are not connected to a backend or other players.
+- The project does not include a production AI service or payment system.
+- The admin panel is a UI demo, not a secured console. Do not deploy it as a real admin system without adding server-side authentication and authorization.
 
 ## Tech stack
 
-- React 18
-- Vite
-- Tailwind CSS
-- React Three Fiber and Drei
-- Frustum Motion and GSAP
-- JavaScript and browser extension APIs
+- React 18, Vite 5, Tailwind CSS
+- React Three Fiber / Drei, Framer Motion, GSAP
+- Browser Extension Manifest V3 (plain JavaScript, no build step)
 
 ## Run locally
 
-Requirements: Node.js 18 or newer.
+Requires Node.js 18 or newer.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
-
-## Production build
+## Test and build
 
 ```bash
+npm test
 npm run build
 npm run preview
 ```
 
-The generated `dist/` directory is suitable for static hosting.
+`npm test` runs Node's built-in test runner against the extension logic, credential scan, workflow checks, and extension manifest checks. CI runs the same tests and build on pushes and pull requests.
+
+## Browser extension
+
+1. Open `chrome://extensions` (or the equivalent page in a Chromium browser) and enable Developer mode.
+2. Choose **Load unpacked** and select the `extension/` directory.
+3. Visit LeetCode and submit an accepted solution. Tracked problems appear in the extension dashboard, stored in `chrome.storage.local`.
+
+The extension requests only the `storage` permission and access to `leetcode.com`. It sends no data anywhere. Actual DOM selectors on LeetCode may change; verify against the live site before distribution.
 
 ## Repository layout
 
 ```text
-src/components/    React interface components and views
-src/data/          Problem sheets and sample content
-src/utils/         Local state and progression stores
-extension/         Browser-extension source
-public/            Static assets
-.github/workflows/ Pages deployment workflow
+src/                  React app, views, sample data, and local stores
+extension/            Manifest V3 extension source
+tests/                Node test suite
+public/               Static assets
+.github/workflows/    CI and GitHub Pages deployment
 ```
 
-## Browser extension
+## License
 
-Load `extension/` as an unpacked extension in Chromium-based browsers from the Extensions developer-mode page. Extension behavior should be tested directly against a local or deployed LeetCode page before distribution.
-
-## Live site
-
-https://shivamraghuvanshi2006.github.io/LeetNudge/
-
-## Notes
-
-This repository contains demonstration and interface code. External AI, account, payment, or platform integrations should not be assumed to be production-ready unless their configuration and implementation are verified in the source.
+MIT
