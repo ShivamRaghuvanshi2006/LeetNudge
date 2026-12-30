@@ -18,7 +18,7 @@ export default function AdminView() {
   useEffect(() => {
     // Simulated log data
     const initialLogs = [
-      { id: 1, time: '21:55:09', event: 'ADMIN_LOGIN', user: 'raghuvanshishivam2006@gmail.com', status: 'SUCCESS' },
+      { id: 1, time: '21:55:09', event: 'ADMIN_LOGIN', user: 'admin@example.test', status: 'SUCCESS' },
       { id: 2, time: '21:50:22', event: 'ARENA_MATCH_START', user: 'CoderPro vs User123', status: 'ACTIVE' },
       { id: 3, time: '21:48:15', event: 'XP_SYNC', user: 'System', status: 'STABLE' },
       { id: 4, time: '21:45:00', event: 'NEW_USER_REGISTRATION', user: 'Newbie99', status: 'SUCCESS' },
@@ -28,7 +28,7 @@ export default function AdminView() {
 
     // Simulated user data
     setUsers([
-      { id: 1, name: 'Admin', email: 'raghuvanshishivam2006@gmail.com', role: 'ADMIN', premium: true, joined: '2025-01-01' },
+      { id: 1, name: 'Demo Admin', email: 'admin@example.test', role: 'ADMIN', premium: true, joined: '2025-01-01' },
       { id: 2, name: 'User123', email: 'user123@example.com', role: 'USER', premium: false, joined: '2025-03-15' },
       { id: 3, name: 'CoderPro', email: 'pro@coder.io', role: 'USER', premium: true, joined: '2025-04-10' },
     ]);
@@ -58,6 +58,9 @@ export default function AdminView() {
 
   return (
     <div className="flex flex-col h-full space-y-6">
+      <div className="bg-[#FFD93D] border-4 border-black p-4 font-bold text-sm shadow-[4px_4px_0px_#000]">
+        <span className="font-black uppercase">Demo panel.</span> The users, logs and statistics below are sample data generated in this browser. Actions are local only and are not sent to a server.
+      </div>
       {/* Stats Ribbon */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
@@ -156,9 +159,6 @@ export default function AdminView() {
                       <span className={`font-black ${log.status === 'SUCCESS' || log.status === 'EXECUTED' ? 'text-green-600' : 'text-orange-500'}`}>{log.status}</span>
                     </div>
                   ))}
-                  <button className="w-full py-2 border-2 border-black border-dashed font-black uppercase text-[10px] hover:bg-neo-bg mt-4">
-                    Download Full System Archive
-                  </button>
                 </div>
               )}
             </div>
@@ -168,31 +168,13 @@ export default function AdminView() {
         {/* Right Side: Quick System Actions */}
         <div className="w-full md:w-80 space-y-6">
           <div className="bg-black text-white border-4 border-black p-6 shadow-[8px_8px_0px_#8b5cf6]">
-            <h3 className="font-black uppercase text-xl mb-6 flex items-center gap-3">
+            <h3 className="font-black uppercase text-xl mb-4 flex items-center gap-3">
               <Terminal size={20} className="text-[#8b5cf6]" />
-              Quick Ops
+              Local demo
             </h3>
-            <div className="space-y-3">
-              <button onClick={() => handleAction('broadcast', 'All Nodes')} className="w-full py-3 border-2 border-[#8b5cf6] hover:bg-[#8b5cf6] transition-all font-black uppercase text-xs flex items-center justify-between px-4">
-                <span>Global Broadcast</span>
-                <Send size={14} />
-              </button>
-              <button onClick={() => handleAction('clear_cache', 'Server')} className="w-full py-3 border-2 border-[#FFD93D] hover:bg-[#FFD93D] hover:text-black transition-all font-black uppercase text-xs flex items-center justify-between px-4">
-                <span>Flush Cache</span>
-                <RefreshCcw size={14} />
-              </button>
-              <button onClick={() => handleAction('maintenance', 'System')} className="w-full py-3 border-2 border-[#FF6B6B] hover:bg-[#FF6B6B] transition-all font-black uppercase text-xs flex items-center justify-between px-4">
-                <span>Maintenance Mode</span>
-                <AlertCircle size={14} />
-              </button>
-            </div>
-            <div className="mt-8 pt-8 border-t border-white/20">
-              <div className="text-[10px] font-black uppercase opacity-50 mb-2">Security Protocol</div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
-                <span className="text-xs font-black uppercase tracking-widest text-[#4ade80]">Level 5 Authorized</span>
-              </div>
-            </div>
+            <p className="text-sm font-bold text-white/80">
+              This panel stores nothing outside this browser tab and has no server connection or real authentication. A production admin console would need a backend with server-side authorization.
+            </p>
           </div>
 
           {/* Hidden/Override Controls */}

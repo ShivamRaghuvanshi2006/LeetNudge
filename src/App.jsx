@@ -12,9 +12,6 @@ import Footer from './components/Footer'
 import TermsOfService from './components/TermsOfService'
 import { playClick, playSuccess, playError, playWhoosh } from './utils/sounds'
 
-const ADMIN_EMAIL = 'raghuvanshishivam2006@gmail.com'
-const ADMIN_PASS = 'shivam06'
-
 export default function App() {
   const [loaded, setLoaded] = useState(false)
   const [inSystem, setInSystem] = useState(() => !!localStorage.getItem('leetnudge_user'))
@@ -31,8 +28,6 @@ export default function App() {
   const [showToS, setShowToS] = useState(false)
   const [loginMode, setLoginMode] = useState('user') // 'user' or 'admin'
   const [loginName, setLoginName] = useState('')
-  const [loginEmail, setLoginEmail] = useState('')
-  const [loginPass, setLoginPass] = useState('')
   const [loginError, setLoginError] = useState('')
 
   const handleOpenLogin = () => {
@@ -44,17 +39,14 @@ export default function App() {
   const handleLogin = (e) => {
     e.preventDefault()
     if (loginMode === 'admin') {
-      if (loginEmail === ADMIN_EMAIL && loginPass === ADMIN_PASS) {
-        playSuccess()
-        const userData = { name: 'Admin', email: loginEmail, isAdmin: true }
-        localStorage.setItem('leetnudge_user', JSON.stringify(userData))
-        setUser(userData)
-        setInSystem(true)
-        setShowLogin(false)
-      } else {
-        playError()
-        setLoginError('Invalid admin credentials')
-      }
+      // The admin panel is a local, read-mostly demo with sample data. It has no backend
+      // and therefore no real authentication; never ship client-side credentials.
+      playSuccess()
+      const userData = { name: 'Demo Admin', isAdmin: true, demo: true }
+      localStorage.setItem('leetnudge_user', JSON.stringify(userData))
+      setUser(userData)
+      setInSystem(true)
+      setShowLogin(false)
     } else {
       if (!loginName.trim()) { playError(); setLoginError('Enter a display name'); return; }
       playSuccess()
@@ -97,7 +89,7 @@ export default function App() {
               </button>
               <button onClick={() => { setLoginMode('admin'); setLoginError(''); playClick(); }}
                 className={`flex-1 py-4 font-black uppercase text-lg transition-colors ${loginMode==='admin' ? 'bg-[#FF6B6B] text-white' : 'bg-white hover:bg-neo-bg'}`}>
-                🛡️ Admin Login
+                🧪 Demo Admin
               </button>
             </div>
 
@@ -109,18 +101,10 @@ export default function App() {
                     className="w-full p-4 border-4 border-black font-bold text-lg focus:bg-neo-bg outline-none" autoFocus />
                 </div>
               ) : (
-                <>
-                  <div>
-                    <label className="font-black uppercase text-sm tracking-wider mb-2 block">Admin Email</label>
-                    <input type="email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} placeholder="admin@leetnudge.com"
-                      className="w-full p-4 border-4 border-black font-bold focus:bg-neo-bg outline-none" autoFocus />
-                  </div>
-                  <div>
-                    <label className="font-black uppercase text-sm tracking-wider mb-2 block">Password</label>
-                    <input type="password" value={loginPass} onChange={e => setLoginPass(e.target.value)} placeholder="••••••"
-                      className="w-full p-4 border-4 border-black font-bold focus:bg-neo-bg outline-none" />
-                  </div>
-                </>
+                <div className="bg-[#FFD93D] border-4 border-black p-4 font-bold text-sm">
+                  <p className="font-black uppercase mb-2">Local demo panel</p>
+                  <p>The admin view uses sample data stored in this browser only. There is no server or real sign-in.</p>
+                </div>
               )}
 
               {loginError && (
@@ -131,7 +115,7 @@ export default function App() {
 
               <button type="submit"
                 className="w-full py-5 bg-[#4ade80] border-4 border-black font-black text-xl uppercase shadow-[6px_6px_0px_#000] hover:-translate-y-1 hover:shadow-[8px_8px_0px_#000] active:translate-y-1 active:shadow-none transition-all">
-                {loginMode === 'admin' ? '🛡️ Authenticate' : '🚀 Enter System'}
+                {loginMode === 'admin' ? '🧪 Open Demo Admin' : '🚀 Enter System'}
               </button>
             </form>
 
