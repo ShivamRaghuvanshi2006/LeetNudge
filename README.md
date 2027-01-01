@@ -26,7 +26,7 @@ A local-first DSA practice dashboard built with React, Vite, and Tailwind CSS, p
 
 ## Run locally
 
-Requires Node.js 18 or newer.
+Requires **Node.js 22**, matching the version used by CI.
 
 ```bash
 npm ci
